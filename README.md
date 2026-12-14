@@ -1,60 +1,79 @@
-# Smritim App (Flutter)
+# Smritim | Patient Medication & Safety Platform
 
-Smritim App is a production-grade Flutter application designed for **patient medication adherence**, **adverse drug reaction (ADR) reporting**, and **clinical safety workflows**.
+A Flutter application for medication-adherence workflows, symptom reporting, and clinical safety operations.
 
----
+> Smritim brings patient-facing adherence and reporting flows together with clinician and hospital-administration workflows.
 
-## ✨ Core Capabilities
+## Product capabilities
 
-### Patient
-- Medication adherence confirmation
+### Patient experience
+- Medication-adherence confirmation
 - Conversational chatbot
 - Symptom reporting with rule-based suggestions
-- Dual-language support (English / Malayalam)
+- English and Malayalam localization
 
-### Clinician
-- View alerts
-- Create PvPI cases from alerts
+### Clinical workflows
+- Clinician alert review
+- Creation of PvPI cases from alerts
+- Hospital-administration review and submission workflows
+- Safety-event audit support
 
-### Hospital Admin
-- Review & submit PvPI cases
-- Audit safety events
+## System overview
 
----
+```mermaid
+flowchart LR
+    P[Patient / Caregiver] --> APP[Smritim Flutter App]
+    C[Clinician] --> APP
+    H[Hospital Admin] --> APP
+    APP --> API[Smritim REST API]
+    API --> DB[(MySQL)]
+```
 
-## 🏗 Architecture
+The mobile client communicates with the Smritim backend over REST APIs. Role-specific operations are enforced by the backend.
 
-Flutter App → REST APIs → Smritim Backend (Node.js + MySQL)
+## Technology
 
----
+- **Client:** Flutter, Dart
+- **Backend integration:** REST API
+- **Platform support:** Android, iOS, Web, Windows, macOS and Linux project scaffolding
 
-## 🚀 Setup
+## Run locally
+
+Requirements: Flutter SDK and access to a running Smritim API.
 
 ```bash
 flutter pub get
 flutter run --dart-define=API_BASE_URL=http://localhost:3000/api
 ```
 
----
+Use the API base URL and port configured for your backend environment.
 
-## 🔐 Security
-- No secrets committed
-- `.env` ignored
-- Role-based backend enforcement
+## Repository layout
 
----
-
-## 📂 Structure
-
-```
+```text
 lib/
-├── api_client.dart
+├── chatbot/
+├── config/
+├── flows/
 ├── screens/
+├── theme/
+├── utils/
 ├── widgets/
+├── api_client.dart
 └── main.dart
 ```
 
----
+## Related repositories
 
-## 📜 License
-© Smritim. All rights reserved.
+- [Smritim Backend](https://github.com/Angeliaaju/smritim-backend)
+- [Smritim Privacy](https://github.com/Angeliaaju/smritim-privacy)
+
+## Security
+
+- Do not commit real environment files, API keys, database credentials, or signing secrets.
+- Keep local configuration in ignored environment files and document required variables with safe examples.
+- Review the privacy and data-handling requirements before deploying with real patient information.
+
+## Project status
+
+This repository contains the Flutter client. Deployment readiness, clinical validation, privacy review, and regulatory suitability must be assessed separately for each target environment.
